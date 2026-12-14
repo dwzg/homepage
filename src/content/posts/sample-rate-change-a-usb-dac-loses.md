@@ -60,4 +60,4 @@ On the device, the sound is there at most 0.6 s after playback starts. If the co
 
 The tests compare the new firmware with Asus's in the emulator. To check the tests, a script plants 21 faults in the firmware, one at a time, such as a missing mute or a lost rate change. Every one makes at least one test fail.
 
-On the device, the firmware follows the rate in all 22 checks: all six rates, then eight gaps like those in the table with two changes each. I could only test it on one STU, mine. There it now runs, and USB, S/PDIF and the buttons work.
+On the device, the firmware follows the rate in all 22 checks: all six rates, then eight gaps like those in the table with two changes each. I have only been able to test it on my own STU, where it now runs. USB, S/PDIF and the buttons all work.
