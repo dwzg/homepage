@@ -45,8 +45,7 @@ export const PROJECTS = [
     name: 'xonar-stu',
     description:
       "A fix for the Asus Xonar Essence STU, a USB DAC that sometimes plays noise: a patch for Asus's firmware, a new firmware in Rust, and Linux tools to flash and repair it.",
-    // Not public yet: see `repo` in the interface above.
-    repo: undefined,
+    repo: 'https://github.com/dwzg/xonar-stu',
     status: 'running',
   },
   {
