@@ -41,6 +41,15 @@ export const PROJECTS = [
     status: 'building',
   },
   {
+    id: 'xonar-stu',
+    name: 'xonar-stu',
+    description:
+      "A fix for the Asus Xonar Essence STU, a USB DAC that sometimes plays noise: a patch for Asus's firmware, a new firmware in Rust, and Linux tools to flash and repair it.",
+    // Not public yet: see `repo` in the interface above.
+    repo: undefined,
+    status: 'running',
+  },
+  {
     id: 'homepage',
     name: 'homepage',
     description: 'This site. Markdown posts, built with Astro, served as static files from a container.',
