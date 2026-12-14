@@ -33,11 +33,13 @@ Two changes in quick succession are nothing unusual, because computers often try
 
 Every stuck case also ignored the next changes, to 96 kHz and back to 48 kHz, with seconds between them. Selecting the USB input again repaired it, because that makes the firmware read the status. A small Linux service could do this whenever the STU connects, and that was the first fix.
 
+I never listened to a stuck STU and read its settings at the same time. That the wrong mode is the noise I heard is therefore a conclusion, although it fits everything I have seen. I also do not know what the computer sends when the STU is switched on. Reconnecting it by software never caused the fault, only switching it on did.
+
 ## Flashing without Windows
 
 Asus's updater only runs on Windows and only writes Asus's firmware. How it talks to the STU can be read from its disassembly. Four USB reports make the USB chip start the controller's bootloader, which then speaks Nuvoton's own update protocol. I wrote a flashing tool for Linux that does the same.
 
-The controller is protected against reading, so nobody can make a backup of the bootloader. The tool never writes to it. The first thing I flashed was Asus's unchanged V1.02, to know that the way back works before putting anything else on the device. One flash takes 8 to 10 minutes.
+The controller is protected against reading, so nobody can make a backup of the bootloader. The tool never writes to it. The first thing I flashed was Asus's unchanged V1.02, to know that the way back works before putting anything else on the device. One flash takes 8 to 10 minutes. If it is interrupted, the tool is meant to be run again, but I have not tried that on purpose.
 
 ## The patch
 
@@ -56,11 +58,6 @@ The patch keeps the DAC in the right mode, but the 2 seconds of silence at each 
 
 On the device, the sound is there at most 0.6 s after playback starts. If the controller ever hangs, a watchdog restarts it within 4 to 13 seconds. That one took some care. A reset by the watchdog hardware lands in the bootloader, which then waits for an update. So the watchdog's interrupt comes first and restarts the firmware itself.
 
-The tests compare the new firmware with Asus's in the emulator. To check the tests, a script plants 21 faults in the firmware, one at a time, such as a missing mute or a lost rate change. Every one makes at least one test fail. On the device, the firmware follows the rate in all 22 checks: all six rates, then eight gaps like those in the table with two changes each. It is now the firmware on my STU, and USB, S/PDIF and the buttons work.
+The tests compare the new firmware with Asus's in the emulator. To check the tests, a script plants 21 faults in the firmware, one at a time, such as a missing mute or a lost rate change. Every one makes at least one test fail.
 
-## What is not known
-
-- Whether the wrong mode is the noise I heard. It fits everything I have seen, but I never listened to a stuck STU and read its settings at the same time.
-- What the computer sends when the STU is switched on. Reconnecting it by software never caused the fault, only switching it on did.
-- How the bootloader behaves after an interrupted flash. The tool is made to be run again, and I have not tried it on purpose.
-- Whether other units are the same. All of this comes from one STU.
+On the device, the firmware follows the rate in all 22 checks: all six rates, then eight gaps like those in the table with two changes each. I could only test it on one STU, mine. There it now runs, and USB, S/PDIF and the buttons work.
