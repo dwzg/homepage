@@ -29,8 +29,14 @@ To add a project, add an entry to `src/data/projects.ts`.
 
 Put the PDF in `public/papers/` and add `src/content/papers/<slug>.md` with
 `title`, `authors`, `summary`, `date`, `project`, `pdf`, `source` (where its
-LaTeX and data are) and `license`; the body is the abstract. It appears under
-`/research/<slug>/`, on its project's page and in the feed.
+LaTeX and data are) and `license` in the front matter. The body is the whole
+paper, made from its LaTeX with pandoc:
+
+```bash
+python3 scripts/paper.py <main.tex> <refs.bib> <slug>   # replaces the body, keeps the front matter
+```
+
+It appears under `/research/<slug>/`, on its project's page and in the feed.
 
 ## Deployment
 

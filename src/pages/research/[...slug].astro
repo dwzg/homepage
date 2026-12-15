@@ -16,7 +16,8 @@ interface Props {
 }
 
 const { paper } = Astro.props;
-const { Content } = await render(paper);
+const { Content, headings } = await render(paper);
+const toc = headings.filter((h) => h.depth === 2);
 const project = getProject(paper.data.project);
 const year = paper.data.date.getUTCFullYear();
 const surname = paper.data.authors.split(',')[0].trim().split(' ').at(-1)!.toLowerCase();
@@ -56,6 +57,11 @@ const citation = `@misc{${surname}${year}${paper.id},
           </div>
         )
       }
+      <nav class="field toc" aria-label="On this page">
+        <span class="label">On this page</span>
+        {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+        <a href="#cite">Cite</a>
+      </nav>
     </aside>
 
     <article>
@@ -63,14 +69,11 @@ const citation = `@misc{${surname}${year}${paper.id},
         <h1>{paper.data.title}</h1>
         <a class="pdf mono" href={paper.data.pdf}>Read the paper (PDF)</a>
       </header>
+      <div class="prose">
+        <Content />
+      </div>
       <section>
-        <h2 class="label">Abstract</h2>
-        <div class="prose">
-          <Content />
-        </div>
-      </section>
-      <section>
-        <h2 class="label">Cite</h2>
+        <h2 class="label" id="cite">Cite</h2>
         <pre><code>{citation}</code></pre>
       </section>
     </article>
@@ -109,6 +112,18 @@ const citation = `@misc{${surname}${year}${paper.id},
 
   .muted {
     color: var(--muted);
+  }
+
+  .toc {
+    gap: 6px;
+  }
+
+  .toc a {
+    color: var(--muted);
+  }
+
+  .toc a:hover {
+    color: var(--accent);
   }
 
   article {
@@ -185,6 +200,10 @@ const citation = `@misc{${surname}${year}${paper.id},
       gap: 14px 28px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--line);
+    }
+
+    .toc {
+      display: none;
     }
   }
 </style>

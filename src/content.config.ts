@@ -20,7 +20,8 @@ const posts = defineCollection({
   }),
 });
 
-// Papers: the Markdown body is the abstract, `pdf` the file under public/.
+// Papers: the Markdown body is the whole paper (made by scripts/paper.py from
+// its LaTeX), `pdf` the file under public/.
 const papers = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/papers' }),
   schema: z.object({
