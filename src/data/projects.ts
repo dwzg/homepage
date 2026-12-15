@@ -49,6 +49,14 @@ export const PROJECTS = [
     status: 'running',
   },
   {
+    id: 'dertos',
+    name: 'DeRTOS',
+    description:
+      'A small real-time kernel for industrial sensors, written in Rust and proven in Lean 4, running on an STM32U575 and three emulators. Built by an AI agent that I directed.',
+    repo: 'https://github.com/dwzg/dertos',
+    status: 'paused',
+  },
+  {
     id: 'homepage',
     name: 'homepage',
     description: 'This site. Markdown posts, built with Astro, served as static files from a container.',

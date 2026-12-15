@@ -25,6 +25,19 @@ assisted: false           # optional: hides "Written with Claude" (default true)
 
 To add a project, add an entry to `src/data/projects.ts`.
 
+## Publishing a paper
+
+Put the PDF in `public/papers/` and add `src/content/papers/<slug>.md` with
+`title`, `authors`, `summary`, `date`, `project`, `pdf`, `source` (where its
+LaTeX and data are) and `license` in the front matter. The body is the whole
+paper, made from its LaTeX with pandoc:
+
+```bash
+python3 scripts/paper.py <main.tex> <refs.bib> <slug>   # replaces the body, keeps the front matter
+```
+
+It appears under `/research/<slug>/`, on its project's page and in the feed.
+
 ## Deployment
 
 Every push to `main` builds the image, pushes it to `ghcr.io/dwzg/homepage` (tagged `latest` and with the commit SHA) and calls the Portainer webhook. Pull requests run the build and a container smoke test.

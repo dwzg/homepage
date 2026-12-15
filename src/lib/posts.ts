@@ -1,11 +1,18 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'posts'>;
+export type Paper = CollectionEntry<'papers'>;
 
 /** Published posts, newest first. Drafts appear only in the dev server. */
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+/** Published papers, newest first. */
+export async function getPapers(): Promise<Paper[]> {
+  const papers = await getCollection('papers', ({ data }) => import.meta.env.DEV || !data.draft);
+  return papers.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
 /** ISO calendar date, the format the whole site prints dates in. */

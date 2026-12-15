@@ -284,6 +284,15 @@ pre,
   text-align: left;
 }
 
+/* A table without column headings (Markdown always writes a header row). */
+.prose thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+.prose thead:not(:has(th:not(:empty))) + tbody tr:first-child td {
+  border-top: 0;
+}
+
 .prose th,
 .prose td {
   padding: 10px 14px;
