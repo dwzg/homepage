@@ -46,6 +46,10 @@ const citation = `@misc{${surname}${year}${paper.id},
         <a class="muted" href={paper.data.source}>Source and data on GitHub</a>
       </div>
       <div class="field">
+        <span class="label">PDF</span>
+        <a class="accent" href={paper.data.pdf}>Download</a>
+      </div>
+      <div class="field">
         <span class="label">License</span>
         <span>{paper.data.license}</span>
       </div>
@@ -67,7 +71,6 @@ const citation = `@misc{${surname}${year}${paper.id},
     <article>
       <header>
         <h1>{paper.data.title}</h1>
-        <a class="pdf mono" href={paper.data.pdf}>Read the paper (PDF)</a>
       </header>
       <div class="prose">
         <Content />
@@ -149,19 +152,6 @@ const citation = `@misc{${surname}${year}${paper.id},
     font-weight: 600;
     letter-spacing: -0.02em;
     text-wrap: balance;
-  }
-
-  .pdf {
-    padding: 8px 14px;
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    font-size: 14px;
-    color: var(--accent);
-  }
-
-  .pdf:hover {
-    background: var(--accent);
-    color: var(--bg);
   }
 
   section {
