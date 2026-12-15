@@ -164,13 +164,24 @@ const citation = `@misc{${surname}${year}${paper.id},
     margin: 0;
   }
 
+  /* A paper's listings are figures: light panels like its tables, not the
+     dark code blocks of the posts. Shiki writes colours inline. */
+  .paper :global(pre),
+  .paper :global(pre span) {
+    background-color: var(--surface) !important;
+    color: var(--fg) !important;
+  }
+
+  .paper :global(.prose pre) {
+    border: 1px solid var(--line);
+  }
+
   pre {
     margin: 0;
     padding: 14px 16px;
     overflow-x: auto;
+    border: 1px solid var(--line);
     border-radius: 6px;
-    background: var(--code-bg);
-    color: var(--code-fg);
     font-family: var(--mono);
     font-variant-ligatures: none;
     font-size: 13px;
