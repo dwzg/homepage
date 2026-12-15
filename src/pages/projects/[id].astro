@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
 import ProjectStatus from '../../components/ProjectStatus.astro';
 import { PROJECTS, type Project } from '../../data/projects';
-import { getPosts } from '../../lib/posts';
+import { getPapers, getPosts } from '../../lib/posts';
 
 export function getStaticPaths() {
   return PROJECTS.map((project) => ({ params: { id: project.id }, props: { project } }));
@@ -15,6 +15,7 @@ interface Props {
 
 const { project } = Astro.props;
 const posts = (await getPosts()).filter((p) => p.data.project === project.id);
+const papers = (await getPapers()).filter((p) => p.data.project === project.id);
 ---
 
 <Base title={project.name} description={project.description} section="projects">
@@ -33,7 +34,19 @@ const posts = (await getPosts()).filter((p) => p.data.project === project.id);
         )
       }
     </header>
-    <PostList posts={posts} showProject={false} />
+    {
+      papers.length > 0 && (
+        <ul class="papers">
+          {papers.map((paper) => (
+            <li>
+              <span class="label">Paper</span>
+              <a href={`/research/${paper.id}/`}>{paper.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {(posts.length > 0 || papers.length === 0) && <PostList posts={posts} showProject={false} />}
   </div>
 </Base>
 
@@ -70,6 +83,31 @@ const posts = (await getPosts()).filter((p) => p.data.project === project.id);
   }
 
   .repo {
+    color: var(--accent);
+  }
+
+  .papers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .papers li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+
+  .papers a {
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .papers a:hover {
     color: var(--accent);
   }
 

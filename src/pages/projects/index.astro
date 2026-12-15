@@ -2,10 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import ProjectStatus from '../../components/ProjectStatus.astro';
 import { PROJECTS } from '../../data/projects';
-import { getPosts } from '../../lib/posts';
+import { getPapers, getPosts } from '../../lib/posts';
 
 const posts = await getPosts();
+const papers = await getPapers();
 const count = (id: string) => posts.filter((p) => p.data.project === id).length;
+const paperCount = (id: string) => papers.filter((p) => p.data.project === id).length;
 ---
 
 <Base title="Projects" section="projects">
@@ -26,6 +28,11 @@ const count = (id: string) => posts.filter((p) => p.data.project === id).length;
               <a href={`/projects/${p.id}/`}>
                 {count(p.id)} {count(p.id) === 1 ? 'post' : 'posts'}
               </a>
+              {paperCount(p.id) > 0 && (
+                <a href={`/projects/${p.id}/`}>
+                  {paperCount(p.id)} {paperCount(p.id) === 1 ? 'paper' : 'papers'}
+                </a>
+              )}
               {p.repo ? <a href={p.repo}>source</a> : <span class="private">not public</span>}
             </div>
           </li>

@@ -13,7 +13,7 @@ interface Props {
   title?: string;
   description?: string;
   /** Which nav entry is the current section. */
-  section?: 'posts' | 'projects' | 'about';
+  section?: 'posts' | 'projects' | 'research' | 'about';
   type?: 'website' | 'article';
 }
 
@@ -24,6 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
   { id: 'posts', href: '/', label: 'Posts' },
   { id: 'projects', href: '/projects/', label: 'Projects' },
+  { id: 'research', href: '/research/', label: 'Research' },
   { id: 'about', href: '/about/', label: 'About' },
 ] as const;
 ---

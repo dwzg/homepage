@@ -20,4 +20,23 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// Papers: the Markdown body is the abstract, `pdf` the file under public/.
+const papers = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/papers' }),
+  schema: z.object({
+    title: z.string(),
+    // As the paper names its authors, for the citation.
+    authors: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    project: z.enum(PROJECT_IDS),
+    pdf: z.string(),
+    // Where the paper's LaTeX source and data are.
+    source: z.url(),
+    license: z.string(),
+    draft: z.boolean().default(false),
+    assisted: z.boolean().default(true),
+  }),
+});
+
+export const collections = { posts, papers };

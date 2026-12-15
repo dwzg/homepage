@@ -8,10 +8,11 @@ Personal blog ("dennis/log"): Markdown posts about the author's projects, built 
 | --- | --- |
 | `src/content/posts/*.md` | The posts. File name = URL slug. |
 | `src/content.config.ts` | Front-matter schema. A bad date or unknown project fails the build. |
+| `src/content/papers/*.md` | Papers under Research: the body is the abstract; the PDF goes in `public/papers/`, its source stays in the project's repository. |
 | `src/data/projects.ts` | The projects a post can belong to. The schema's `project` enum is built from it. |
 | `src/consts.ts` | Site URL, title, author, the footer quote. |
 | `src/layouts/Base.astro` | Head, header, footer, font imports. |
-| `src/pages/` | Home, posts, projects, about, RSS, robots, 404. |
+| `src/pages/` | Home, posts, projects, research, about, RSS, robots, 404. |
 | `src/styles/global.css` | Tokens (light + dark via `prefers-color-scheme`) and the `.prose` styles for post bodies. |
 
 ## Commands

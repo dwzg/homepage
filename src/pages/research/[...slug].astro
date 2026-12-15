@@ -1,0 +1,190 @@
+---
+import { render } from 'astro:content';
+
+import Base from '../../layouts/Base.astro';
+import { SITE_URL } from '../../consts';
+import { getProject } from '../../data/projects';
+import { getPapers, isoDate, type Paper } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const papers = await getPapers();
+  return papers.map((paper) => ({ params: { slug: paper.id }, props: { paper } }));
+}
+
+interface Props {
+  paper: Paper;
+}
+
+const { paper } = Astro.props;
+const { Content } = await render(paper);
+const project = getProject(paper.data.project);
+const year = paper.data.date.getUTCFullYear();
+const surname = paper.data.authors.split(',')[0].trim().split(' ').at(-1)!.toLowerCase();
+const citation = `@misc{${surname}${year}${paper.id},
+  author       = {${paper.data.authors}},
+  title        = {${paper.data.title}},
+  year         = {${year}},
+  howpublished = {\\url{${SITE_URL}/research/${paper.id}/}}
+}`;
+---
+
+<Base title={paper.data.title} description={paper.data.summary} section="research" type="article">
+  <div class="paper">
+    <aside class="meta">
+      <div class="field">
+        <span class="label">Published</span>
+        <time class="mono" datetime={paper.data.date.toISOString()}>{isoDate(paper.data.date)}</time>
+      </div>
+      <div class="field">
+        <span class="label">Author</span>
+        <span>{paper.data.authors}</span>
+      </div>
+      <div class="field">
+        <span class="label">Project</span>
+        <a class="mono accent" href={`/projects/${project.id}/`}>{project.name}</a>
+        <a class="muted" href={paper.data.source}>Source and data on GitHub</a>
+      </div>
+      <div class="field">
+        <span class="label">License</span>
+        <span>{paper.data.license}</span>
+      </div>
+      {
+        paper.data.assisted && (
+          <div class="field">
+            <span class="label">Written with</span>
+            <a href="/about/">Claude</a>
+          </div>
+        )
+      }
+    </aside>
+
+    <article>
+      <header>
+        <h1>{paper.data.title}</h1>
+        <a class="pdf mono" href={paper.data.pdf}>Read the paper (PDF)</a>
+      </header>
+      <section>
+        <h2 class="label">Abstract</h2>
+        <div class="prose">
+          <Content />
+        </div>
+      </section>
+      <section>
+        <h2 class="label">Cite</h2>
+        <pre><code>{citation}</code></pre>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .paper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 64px;
+    align-items: flex-start;
+  }
+
+  .meta {
+    flex: 1 1 200px;
+    max-width: 240px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  article {
+    flex: 999 1 560px;
+    min-width: 0;
+    max-width: var(--prose);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 4.4vw, 38px);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .pdf {
+    padding: 8px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--accent);
+  }
+
+  .pdf:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h2 {
+    margin: 0;
+  }
+
+  pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    border-radius: 6px;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  /* On a narrow screen the sidebar becomes a compact strip above the paper. */
+  @media (max-width: 860px) {
+    .paper {
+      gap: 28px;
+    }
+
+    .meta {
+      max-width: none;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>
